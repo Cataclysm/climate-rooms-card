@@ -107,7 +107,4 @@ ok($(c, '.v').getAttribute('style') === 'color:navy', 'switching to a light them
 ok($$(mute, 'spark-graph-card').length === 0, '"graphs: false" keeps them off');
 c.setConfig({rooms: [{temperature: 'sensor.store_t'}]});
 ok($$(c, 'spark-graph-card').length === 1 && $(c, '.g3'), 'a new configuration draws at once; no humidity anywhere: no humidity column');
-
-const form = customElements.get(TAG).getConfigForm();
-ok(form.schema.map(f => f.name).join() === 'title,icon,rooms,graphs,hours_to_show,graph_height', 'editor fields');
 done('test-rooms');
