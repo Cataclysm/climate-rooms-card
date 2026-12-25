@@ -1,12 +1,12 @@
 {
   "name": "climate-rooms-card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Home Assistant dashboard card: every room's temperature, humidity and heating, one row per room",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node tests/test-rooms.mjs"
+    "test": "node tests/test-rooms.mjs && node tests/test-editor.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.0.0"

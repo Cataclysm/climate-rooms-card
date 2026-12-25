@@ -17,7 +17,7 @@ the heating is doing.
 - An unavailable thermostat or sensor is shown as offline or as a dash, never as if all were well.
 - The header counts the heating rooms and shows the averages.
 - A click on a room runs an action of your choice, for example opens a pop-up or a view.
-- Visual editor. English and German texts built in, other languages use English.
+- Visual editor for every option. English and German texts built in, other languages use English.
 - One JavaScript file, no build step.
 
 <!-- ha-marketplace:exclude-start -->
