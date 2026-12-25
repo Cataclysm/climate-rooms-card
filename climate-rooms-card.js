@@ -135,7 +135,7 @@ ha-card.in-box { padding-top:10px; }   /* the header is the box's */
 .gr { min-width:0; height:var(--rows-graph); overflow:hidden; } .gr > * { display:block; }
 [data-r] { cursor:pointer; } [data-r]:focus-visible { outline:2px solid var(--primary-color, #03a9f4); outline-offset:2px; border-radius:4px; }
 @media (hover:hover) { .rw:has([data-r]:hover) .n { text-decoration:underline; text-decoration-color:color-mix(in srgb, currentColor 35%, transparent); text-underline-offset:3px; } }
-@container (max-width: 479px) { .cl { letter-spacing:.04em; } .cl .lg { display:none; } .cl .sh { display:inline; } }   /* no room for the long labels */
+@container (max-width: 479px) { .cl .lg { display:none; } .cl .sh { display:inline; } }   /* no room for the long labels */
 @container (max-width: 359px) {        /* narrow: only the temperature curve */
   .g4 { grid-template-columns:fit-content(60%) minmax(0, 1fr) minmax(48px, auto); }
   .g4 .hu { display:none; }
@@ -235,7 +235,7 @@ ha-card.in-box { padding-top:10px; }   /* the header is the box's */
         : range ? T('target', {t: range}) : goal === null ? T('idle') : T(reached(src) ? 'reached' : 'target', {t: deg(goal)});
       // the average over all rooms is in Home Assistant's unit, whatever a single sensor uses
       const unit = ts?.attributes?.unit_of_measurement || sys, avg = t === null || unit === sys ? t : sys === '°F' ? t * 1.8 + 32 : (t - 32) / 1.8;
-      return {t, hu, avg, act, text, ts, hs};
+      return {t, hu, avg, act, text, ts, hs, lost: has ? lost : null};
     }
 
     _render() {
@@ -268,7 +268,7 @@ ha-card.in-box { padding-top:10px; }   /* the header is the box's */
       const mean = k => { const v = rooms.map(r => r.now[k]).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
       const t = mean('avg'), hu = mean('hu'), count = a => rooms.filter(r => r.now.act === a).length, nh = count(HEAT), nc = count(COOL);
       const text = [nh ? T(nh === 1 ? 'heat1' : 'heatN', {n: nh}) : '', nc ? T(nc === 1 ? 'cool1' : 'coolN', {n: nc}) : '',
-        !nh && !nc && rooms.some(r => r.climate || r.sources.length) ? T('heat0') : '',
+        !nh && !nc && rooms.some(r => r.climate || r.sources.length) ? T(rooms.every(r => r.now.lost !== false) ? 'offline' : 'heat0') : '',
         t !== null ? `Ø\u00a0${fmtNum(h, t, 1)}°` : '', hu !== null ? `${fmtNum(h, hu, 0)}\u00a0%` : ''].filter(Boolean).join(' · ');
       const head = this._header(T('title'), text, nh ? HEAT : nc ? COOL : null);
       if (!rooms.length) return `${head}<div class="none">${esc(T('noRooms'))}</div>`;
